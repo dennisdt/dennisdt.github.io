@@ -1,0 +1,33 @@
+---
+// All the water on the page runs into one button.
+import { linkedin, vantasoft } from '../data/site';
+import { curve, mix, range, type Pt } from '../lib/draw';
+
+const N = 61, H = 300;
+const lines = (flip: boolean) => range(N).map((i) => {
+  const x = ((i + .5) / N) * 1000, end = 500 + (i - (N - 1) / 2) * 2.1;
+  return curve([[0, 0], [.05, .28], [.5, .58], [.95, .86], [1, 1]].map(([t, y]): Pt => [mix(x, end, t), H * (flip ? 1 - y : y)]));
+}).join('');
+---
+<section id="contact">
+  <div class="wrap stack">
+    <h2>Want something built?</h2>
+    <p class="lead">Tell me what you’re trying to get done. The quickest way is half an hour with us at VantaSoft.</p>
+    <p>You can also <a href={linkedin}>message me on LinkedIn</a>, or call <a href="tel:+16508358262">1 (650) TELVANA</a> and talk to one of our agents.</p>
+  </div>
+  <div class="valve">
+    <svg viewBox={`0 0 1000 ${H}`} preserveAspectRatio="none" aria-hidden="true"><path d={lines(false)} /></svg>
+    <a class="btn" href={`${vantasoft}/book`}>Book 30 minutes with VantaSoft</a>
+    <svg viewBox={`0 0 1000 ${H}`} preserveAspectRatio="none" aria-hidden="true"><path d={lines(true)} /></svg>
+  </div>
+</section>
+
+<style>
+  .valve { display: grid; justify-items: center; }
+  svg { width: 100%; height: clamp(9rem, 17vw, 16rem); }
+  path { fill: none; stroke: var(--ink); stroke-opacity: .45; vector-effect: non-scaling-stroke; transition: stroke .4s, stroke-opacity .4s; }
+  svg:first-child { mask-image: linear-gradient(transparent, #000 40%); }
+  svg:last-child { mask-image: linear-gradient(#000 30%, transparent); }
+  .btn { padding: 1.05em 1.9em; font-size: 1.125rem; }
+  .valve:has(.btn:hover, .btn:focus-visible) svg:last-child path { stroke: var(--cobalt); stroke-opacity: 1; }
+</style>

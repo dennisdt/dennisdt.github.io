@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import Tank from '../components/Tank.astro';
+import Projects from '../components/Projects.astro';
+import { projects, tools } from '../data/work';
+import { person, url, vantasoft } from '../data/site';
+
+const list = projects.toSorted((a, b) => +!a.drawing - +!b.drawing);
+const items = list.map((p, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'CreativeWork', name: p.name, description: p.title, url: `${vantasoft}/work/${p.slug}` } }));
+---
+<Base
+  title="AI agents and software I’ve built | Dennis Tran"
+  description="Thirteen products Dennis Tran has built with the team at VantaSoft, from voice agents and an AI CFO to reports for a reading tutor used by a million students."
+  schema={[{ '@type': 'CollectionPage', url: `${url}/work`, name: 'Work', about: { '@id': person['@id'] }, mainEntity: { '@type': 'ItemList', itemListElement: items } }]}
+>
+  <Tank title="Work">
+    <p class="lead">{projects.length} products, from voice agents to an AI CFO for small businesses.</p>
+    <p>Built with my team at <a href={`${vantasoft}/`}>VantaSoft</a>. The drawings are illustrations, not client data.</p>
+  </Tank>
+  <section><h2 class="sr">Products</h2><Projects list={list} /></section>
+  <section class="wrap split top">
+    <h2>Tools I’ve open-sourced</h2>
+    <ul>
+      {tools.map((t) => <li><h3><a href={t.href}>{t.name}</a></h3><p>{t.text}</p></li>)}
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .top { align-items: start; }
+  ul { display: grid; gap: 2.25rem; }
+  h3 + p { margin-top: .6rem; }
+</style>

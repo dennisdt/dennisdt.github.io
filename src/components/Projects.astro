@@ -1,0 +1,53 @@
+---
+import type { Project } from '../data/work';
+import { telvana, vantasoft } from '../data/site';
+import Voice from './drawings/Voice.astro';
+import Rope from './drawings/Rope.astro';
+import Trips from './drawings/Trips.astro';
+import Ridges from './drawings/Ridges.astro';
+import Cash from './drawings/Cash.astro';
+import Stream from './drawings/Stream.astro';
+import Cards from './drawings/Cards.astro';
+
+const drawings = { Voice, Rope, Trips, Ridges, Cash, Stream, Cards };
+interface Props { list: Project[] }
+---
+<div class="projects">
+  {Astro.props.list.map(({ slug, name, title, years, text, stack, drawing }) => {
+    const Drawing = drawing && drawings[drawing];
+    return (
+      <article id={slug} class:list={{ plain: !Drawing }}>
+        {Drawing && <div class="art"><Drawing /></div>}
+        <div class="text">
+          <h3>{name}</h3>
+          <p class="title">{title}</p>
+          <p>{text}</p>
+          <p class="small">{years && `${years}. `}Built with {stack}.</p>
+          <p>
+            {slug === 'telvana' && <><a href={`${telvana}/`}>Visit Telvana</a> or </>}
+            <a href={`${vantasoft}/work/${slug}`}>{slug === 'telvana' ? 'read' : 'Read'} the {name} case study</a>
+          </p>
+        </div>
+      </article>
+    );
+  })}
+</div>
+
+<style>
+  .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(4rem, 7vw, 7rem) clamp(2rem, 6vw, 6rem); padding-inline: var(--gutter); }
+  article { scroll-margin-top: 2rem; }
+  article:not(.plain) { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(20rem, 5fr) 7fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+  .art { order: 1; overflow: hidden; margin-right: calc(var(--gutter) * -1); mask-image: linear-gradient(90deg, transparent, #000 16%); }
+  .art :global(svg) { width: 100%; height: clamp(17rem, 25vw, 25rem); fill: none; }
+  .art :global(.line) { fill: none; stroke: var(--ink); stroke-opacity: .38; }
+  .art :global(.on-ink) { fill: none; stroke: var(--water); stroke-opacity: .5; }
+  .art :global(text) { font: 600 17px var(--font-text); }
+  .text > * + * { margin-top: .9rem; }
+  .title { font-size: 1.3rem; font-weight: 600; line-height: 1.3; margin-top: .4rem; }
+  .small { font-size: .9375rem; color: var(--haze); }
+  @media (width < 800px) {
+    .projects { grid-template-columns: 1fr; }
+    article:not(.plain) { grid-template-columns: 1fr; gap: 1.75rem; }
+    .art { order: 0; margin-inline: calc(var(--gutter) * -1); mask-image: none; }
+  }
+</style>

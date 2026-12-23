@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import Tank from '../components/Tank.astro';
+import Career from '../components/Career.astro';
+import { telvana, vantasoft } from '../data/site';
+---
+<Base
+  title="About Dennis Tran | CTO, founder, engineer"
+  description="Dennis Tran trained as a mechanical engineer, taught data science and software engineering for five years, co-founded VantaSoft and founded Telvana."
+>
+  <Tank title="About">
+    <p class="lead">I trained as a mechanical engineer, taught for five years, and now build AI agents.</p>
+    <p>I’m co-founder and CTO of <a href={`${vantasoft}/`}>VantaSoft</a> and founder of <a href={`${telvana}/`}>Telvana</a>.</p>
+  </Tank>
+
+  <section class="wrap split top">
+    <h2>How I got here</h2>
+    <div class="stack">
+      <p>I studied mechanical engineering at the University of Southern California. As an intern at Calnetix I remodeled stator tooling and designed a table for winding copper coils. Then I spent a year in a university lab, measuring flow over porous surfaces to find ways of reducing drag.</p>
+      <p>You can’t see clear water move, so I built the system that made it visible: fluorescent dye, fed into the channel and lit with ultraviolet light. The moving water on this site comes from there.</p>
+      <p>In 2017 I moved into data. I forecast sales, built a prototype that flagged account fraud, and went on to manage data science projects for clients in banking, healthcare, insurance and IoT.</p>
+      <p>I was teaching for most of that time. From 2017 to 2022 I taught data science and software engineering at UC Irvine, Trilogy Education and Thinkful, for a while at all three at once.</p>
+      <p>I co-founded VantaSoft in November 2021 and founded Telvana in July 2024.</p>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2 class="gap">Where the time went</h2>
+    <Career />
+  </section>
+
+  <section class="wrap split top">
+    <h2>Education</h2>
+    <ul>
+      <li><b>B.S. in mechanical engineering</b>, University of Southern California, 2012 to 2016</li>
+      <li><b>Machine Learning Engineer Nanodegree</b>, Udacity, 2016 to 2017</li>
+      <li><b>AI for Trading</b>, Udacity, 2019</li>
+      <li><b>SolidWorks Associate</b> certification</li>
+      <li>I speak English and Vietnamese.</li>
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .top { align-items: start; }
+  .gap { margin-bottom: 2.5rem; }
+  ul { display: grid; gap: .9rem; }
+</style>

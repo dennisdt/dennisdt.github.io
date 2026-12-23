@@ -1,0 +1,104 @@
+---
+import { Font } from 'astro:assets';
+import '../styles/global.css';
+import Contact from '../components/Contact.astro';
+import { github, linkedin, person, telvana, url, vantasoft } from '../data/site';
+
+interface Props { title: string; description: string; home?: boolean; schema?: object[] }
+const { title, description, home, schema = [] } = Astro.props;
+const path = Astro.url.pathname.replace(/(\/index)?\.html$|\/$/, '') || '/';
+const page = url + path;
+const crumbs = home ? [] : [{
+  '@type': 'BreadcrumbList',
+  itemListElement: [['Dennis Tran', `${url}/`], [title.split(' | ')[0], page]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })),
+}];
+const site = { '@type': 'WebSite', '@id': `${url}/#site`, url: `${url}/`, name: 'Dennis Tran', publisher: { '@id': person['@id'] } };
+const graph = { '@context': 'https://schema.org', '@graph': [person, site, ...crumbs, ...schema] };
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={page} />
+    <Font cssVariable="--font-display" preload />
+    <Font cssVariable="--font-text" preload />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#eef4ff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#07145c" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content={home ? 'profile' : 'website'} />
+    <meta property="og:site_name" content="Dennis Tran" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={page} />
+    <meta property="og:image" content={`${url}/og.jpg`} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The name Dennis Tran standing in blue water, with dye streaming around the letters" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(graph)} />
+    <script is:inline>try { if (localStorage.lamp) document.documentElement.dataset.lamp = localStorage.lamp } catch {}</script>
+    <script is:inline type="speculationrules" set:html={JSON.stringify({ prefetch: [{ where: { href_matches: '/*' }, eagerness: 'moderate' }] })} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="bar">
+      {!home && <a class="me" href="/">Dennis Tran</a>}
+      <nav aria-label="Main">
+        {[['/work', 'Work'], ['/about', 'About'], ['#contact', 'Contact']].map(([href, label]) => <a href={href} aria-current={href === path ? 'page' : undefined}>{label}</a>)}
+      </nav>
+      <button type="button" id="lamp" aria-label="UV lamp (dark mode)">UV lamp</button>
+    </header>
+    <main id="main"><slot /><Contact /></main>
+    <footer class="wrap">
+      <p>Dennis Tran, co-founder and CTO of <a href={`${vantasoft}/`}>VantaSoft</a> and founder of <a href={`${telvana}/`}>Telvana</a>.</p>
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/work">Work</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href={linkedin} rel="me">LinkedIn</a></li>
+        <li><a href={github} rel="me">GitHub</a></li>
+      </ul>
+    </footer>
+  </body>
+</html>
+
+<script>
+  const root = document.documentElement, lamp = document.getElementById('lamp')!;
+  const dark = matchMedia('(prefers-color-scheme: dark)');
+  const lit = () => (root.dataset.lamp ? root.dataset.lamp === 'on' : dark.matches);
+  const show = () => lamp.setAttribute('aria-pressed', String(lit()));
+  lamp.addEventListener('click', () => {
+    root.dataset.lamp = lit() ? 'off' : 'on';
+    try { localStorage.lamp = root.dataset.lamp; } catch {}
+    show();
+  });
+  dark.addEventListener('change', show);
+  show();
+</script>
+
+<style>
+  :global(:root) { --bar: 4.25rem; }
+  .bar { position: relative; z-index: 2; display: flex; align-items: center; gap: clamp(.75rem, 2.5vw, 2rem); height: var(--bar); padding-inline: 3vw; font-weight: 600; }
+  /* the dye rake: one port per streakline */
+  .bar::after { content: ''; position: absolute; inset: auto 0 0; height: 7px; background: repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 0 var(--pitch)); }
+  .me { font: 900 1.25rem/1 var(--font-display); text-decoration: none; white-space: nowrap; view-transition-name: me; }
+  nav { display: flex; gap: clamp(.75rem, 2.5vw, 2rem); }
+  nav a { text-decoration: none; padding-block: .3rem; }
+  nav [aria-current] { background-size: 100% 3px; }
+  nav [aria-current]:hover { background-size: 100% 100%; }
+  .me + nav { margin-left: auto; }
+  #lamp { display: inline-flex; align-items: center; gap: .6em; margin-left: auto; padding: .3rem 0; border: 0; background: none; font-weight: 600; white-space: nowrap; }
+  .me ~ #lamp { margin-left: 0; }
+  #lamp::after { content: ''; width: 2.6rem; height: 1.4rem; border: 2px solid; border-radius: 99px; background: radial-gradient(circle at .58rem 50%, var(--ink) .36rem, transparent .4rem); transition: box-shadow .3s; }
+  #lamp[aria-pressed='true']::after { background: radial-gradient(circle at calc(100% - .58rem) 50%, var(--glow) .36rem, transparent .4rem); box-shadow: 0 0 1.4rem var(--sky); }
+  footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2.5rem; padding-block: 2rem 3rem; }
+  footer ul { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+  /* phones: subpages trade the Contact link and the lamp's label for a way home */
+  @media (width < 700px) { .me { font-size: 1.1rem; } .me + nav a:last-child { display: none; } .me ~ #lamp { gap: 0; font-size: 0; } #lamp::after { font-size: 1rem; } }
+  @media (width < 360px) { #lamp { gap: 0; font-size: 0; } }
+</style>

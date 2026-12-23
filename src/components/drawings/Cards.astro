@@ -1,0 +1,34 @@
+---
+// Trading cards with engraved rosettes, the way banknotes are.
+import { range } from '../../lib/draw';
+
+const rosette = (petals: number, depth: number) => `M${range(181).map((i) => {
+  const a = (i / 180) * Math.PI * 2, r = 62 + depth * Math.cos(petals * a);
+  return `${(r * Math.cos(a)).toFixed(1)} ${(r * Math.sin(a)).toFixed(1)}`;
+}).join('L')}Z`;
+const cards = [
+  { x: 215, turn: -9, dye: '--sky', d: rosette(7, 16) },
+  { x: 450, turn: 3, dye: '--cobalt', d: rosette(11, 12) },
+  { x: 690, turn: 11, dye: '--glow', d: rosette(5, 22) },
+];
+---
+<svg viewBox="0 0 840 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>{cards.map(({ d }, i) => <path id={`k${i}`} d={d} vector-effect="non-scaling-stroke" />)}</defs>
+  {cards.map(({ x, turn, dye }, k) => (
+    <g transform={`translate(${x} 160) rotate(${turn})`}>
+      <g class="card">
+        <rect x="-98" y="-138" width="196" height="276" rx="16" fill="var(--water)" stroke="var(--ink)" stroke-width="3" />
+        <rect x="-86" y="-126" width="172" height="190" rx="8" fill={`var(${dye})`} />
+        <g transform="translate(0 -31)" class="ink">{range(9).map((i) => <use href={`#k${k}`} transform={`rotate(${i * 4}) scale(${(1.02 - i * .11).toFixed(2)})`} />)}</g>
+        <path d="M-80 86H20M-80 106H-20" stroke="var(--ink)" stroke-width="9" stroke-linecap="round" />
+        <circle cx="66" cy="98" r="15" fill={`var(${dye})`} stroke="var(--ink)" stroke-width="3" />
+      </g>
+    </g>
+  ))}
+</svg>
+
+<style>
+  .ink { stroke: var(--ink); stroke-width: 1.2; }
+  .card { transition: transform .5s cubic-bezier(.2, .9, .3, 1.3); }
+  :global(article:hover) .card { transform: translateY(-10px) rotate(-3deg); }
+</style>
