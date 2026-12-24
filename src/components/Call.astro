@@ -1,85 +1,65 @@
 ---
-// A phone call drawn as water: the lines swell when somebody speaks.
-import { ease, range } from '../lib/draw';
-
-const said = [
-  { who: 'Caller', from: .4, to: 4.4, text: 'Hi, I have a ride tomorrow at one. Can I move it to three?' },
-  { who: 'Agent', from: 5.2, to: 8.8, text: 'Let me check. I see your 1:00 PM pickup for tomorrow.' },
-  { who: 'Agent', from: 10.2, to: 13.6, text: 'Three o’clock is open. Should I move your pickup to 3:00 PM?', did: 'Checked the schedule' },
-  { who: 'Caller', from: 14.5, to: 15.6, text: 'Yes, please.' },
-  { who: 'Agent', from: 17, to: 20.8, text: 'Done. Your pickup is tomorrow at 3:00 PM. Anything else?', did: 'Moved the pickup' },
-  { who: 'Caller', from: 21.6, to: 23.2, text: 'No, that’s it. Thanks!', did: 'Tagged the call as resolved' },
-];
-const D = 24, W = 1200;
-const x = (t: number) => (t / D) * W;
-const loud = (t: number) => said.reduce((v, { from, to }) => Math.max(v, ease((t - from) / .5) * ease((to - t) / .7)), 0)
-  * (.5 + .5 * Math.abs(Math.sin(t * 7.4 + 1.6 * Math.sin(t * 2.1)))) * (.8 + .2 * Math.sin(t * 1.7));
-const pts = range(301).map((i) => [i * 4, 2.2 + 11 * loud((i * 4 * D) / W)]);
-const f = (v: number) => +v.toFixed(1);
-const voice = `M0 0V2.2${pts.slice(1).map(([a, b], i) => `Q${f(pts[i][0])} ${f(pts[i][1])} ${f((pts[i][0] + a) / 2)} ${f((pts[i][1] + b) / 2)}`).join('')}L${W} 2.2V0`;
+// The sample call: hear it, watch it, or read it.
+import audio from '../assets/call.m4a?url';
+import { length, lines, wave } from '../data/call';
+const widths = lines.map((l, i) => `${((lines[i + 1]?.start ?? length) - l.start).toFixed(2)}fr`).join(' ');
 ---
-<div class="call" id="call">
-  <div class="head">
-    <h3>A sample call</h3>
-    <button type="button" class="btn">Watch the call</button>
-  </div>
-  <div class="wave" aria-hidden="true">
-    <svg viewBox="0 -84 1200 168" preserveAspectRatio="none">
-      <defs>
-        <path id="voice" d={voice} vector-effect="non-scaling-stroke" />
-        {['Caller', 'Agent'].map((who) => <clipPath id={who}>{said.filter((s) => s.who === who).map((s) => <rect x={x(s.from)} y="-84" width={x(s.to - s.from)} height="168" />)}</clipPath>)}
-      </defs>
-      <g class="dye">
-        {['Caller', 'Agent'].map((who) => <g class={who} clip-path={`url(#${who})`}><use href="#voice" transform="scale(1 6)" /><use href="#voice" transform="scale(1 -6)" /></g>)}
-      </g>
-      <g class="lines">{range(13).map((i) => <use href="#voice" transform={`scale(1 ${i - 6 || .001})`} />)}</g>
-    </svg>
-    <i></i>
-  </div>
-  <ol>
-    {said.map((s) => (
-      <li class={s.who} style={`--from:${s.from}`}>
-        <b>{s.who}</b>
-        <p>{s.text}</p>
-        {s.did && <small>{s.did}</small>}
+<div class="call wrap" id="call" data-length={length}>
+  <p class="row">
+    <button type="button" class="btn">Play a sample call</button>
+    <span class="soft">An example, read by two synthetic voices.</span>
+  </p>
+  <div class="wave" data-scene="voice" data-wave={JSON.stringify(wave)}></div>
+  <ol style={`--widths:${lines[0].start}fr ${widths}`}>
+    {lines.map((l) => (
+      <li class={l.who} data-start={l.start}>
+        <b>{l.who}</b>
+        <p>{l.text}</p>
+        {l.did && <small>{l.did}</small>}
       </li>
     ))}
   </ol>
+  <audio src={audio} preload="none" controls></audio>
 </div>
 
 <script>
-  const call = document.getElementById('call')!;
-  call.querySelector('button')!.addEventListener('click', () => {
-    call.classList.remove('playing');
-    void call.offsetWidth;
-    call.classList.add('playing');
+  import { swarm } from '../scripts/state';
+  const call = document.getElementById('call')!, length = +call.dataset.length!;
+  const audio = call.querySelector('audio')!, button = call.querySelector('button')!, wave = call.querySelector<HTMLElement>('.wave')!;
+  const lines = [...call.querySelectorAll<HTMLElement>('li')];
+  const follow = () => {
+    const t = audio.currentTime, now = lines.findLast((l) => t >= +l.dataset.start! - .1);
+    swarm.head = audio.ended ? -1 : t / length;
+    lines.forEach((l) => l.toggleAttribute('data-now', l === now && !audio.ended));
+    if (!audio.paused) requestAnimationFrame(follow);
+  };
+  button.addEventListener('click', () => (audio.paused ? audio.play() : audio.pause()));
+  audio.addEventListener('play', () => { button.textContent = 'Pause the call'; call.dataset.on = ''; follow(); });
+  audio.addEventListener('pause', () => { if (!audio.ended) button.textContent = 'Keep playing'; });
+  audio.addEventListener('ended', () => { button.textContent = 'Play it again'; delete call.dataset.on; follow(); });
+  wave.addEventListener('click', (e) => {
+    const b = wave.getBoundingClientRect();
+    audio.currentTime = ((e.clientX - b.left) / b.width) * length;
+    audio.play();
   });
-  call.querySelector('i')!.addEventListener('animationend', () => call.classList.remove('playing'));
 </script>
 
-<style define:vars={{ d: D }}>
-  .call { --rate: .5s; }
-  .head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding-inline: var(--gutter); }
-  .wave { position: relative; margin-block: 1.5rem 2rem; }
-  svg { width: 100%; height: clamp(8rem, 17vw, 15rem); }
-  .lines { fill: none; stroke: var(--ink); stroke-opacity: .55; }
-  .dye .Caller { fill: var(--sky); }
-  .dye .Agent { fill: var(--cobalt); }
-  i { position: absolute; inset: 0 auto 0 0; width: 3px; background: var(--glow); opacity: 0; }
-  ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.5rem 2.5rem; padding-inline: var(--gutter); }
-  /* wide screens: each line of the transcript sits under the voice it belongs to */
+<style>
+  .call { margin-top: 2.5rem; }
+  .wave { height: clamp(11rem, 40svh, 26rem); margin-block: 1rem 1.5rem; cursor: pointer; }
+  ol { display: grid; gap: 1.1rem; }
+  li { transition: opacity .3s; }
+  li b { color: var(--soft); font-weight: 600; font-size: .9375rem; }
+  li p { font: 560 1.0625rem/1.35 var(--font-display); letter-spacing: -.02em; }
+  li.Caller p { font: 400 1.0625rem/1.4 var(--font-text); letter-spacing: 0; }
+  audio { display: none; margin-top: 2rem; }
+  @media (scripting: none) { audio { display: block; } }
+  small { display: block; margin-top: .4rem; font-size: .9375rem; line-height: 1.35; color: var(--soft); }
+  [data-on] li:not([data-now]) { opacity: .4; }
+  /* wide screens: every line sits under the voice it belongs to */
   @media (width >= 1100px) {
-    ol { grid-template-columns: 4.8fr 5fr 4.3fr 2.5fr 4.6fr 2.4fr; gap: 0; padding-inline: 1.67% 0; }
-    li { padding-right: 1.25rem; font-size: 1rem; line-height: 1.45; }
+    ol { grid-template-columns: var(--widths); gap: 0; }
+    li { padding-right: 1.25rem; }
+    li:first-child { grid-column: 2; }
   }
-  li { padding-left: 1.4rem; background: radial-gradient(circle at .4rem .8rem, var(--dye) .38rem, transparent .42rem) no-repeat; }
-  li.Caller { --dye: var(--sky); }
-  li.Agent { --dye: var(--cobalt); }
-  small { display: block; margin-top: .35rem; font-size: .9375rem; color: var(--haze); }
-  .playing i { animation: head calc(var(--d) * var(--rate)) linear; }
-  .playing .dye { animation: pour calc(var(--d) * var(--rate)) linear; }
-  .playing li { animation: say .5s calc(var(--from) * var(--rate)) both; }
-  @keyframes head { from { left: 0; opacity: 1; } to { left: 100%; opacity: 1; } }
-  @keyframes pour { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
-  @keyframes say { from { opacity: .25; } }
 </style>

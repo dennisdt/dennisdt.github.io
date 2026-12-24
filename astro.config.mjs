@@ -17,7 +17,7 @@ export default defineConfig({
   build: { format: 'file', inlineStylesheets: 'always' },
   integrations: [sitemap()],
   fonts: [
-    local('Kumbh Sans Black', '--font-display', 900, 'kumbh-black'),
-    local('Schibsted Grotesk', '--font-text', '400 700', 'schibsted'),
+    local('Hubot Sans', '--font-display', 560, 'hubot'),
+    local('Mona Sans', '--font-text', '400 700', 'mona'),
   ],
 });

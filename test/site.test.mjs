@@ -4,7 +4,7 @@ import { test } from 'node:test';
 
 const read = (f) => readFileSync(new URL(`../dist/${f}`, import.meta.url), 'utf8');
 const site = 'https://www.dennisdt.com';
-const pages = { '/': read('index.html'), '/work': read('work.html'), '/about': read('about.html'), '/404': read('404.html') };
+const pages = { '/': read('index.html'), '/work': read('work.html'), '/consulting': read('consulting.html'), '/about': read('about.html'), '/404': read('404.html') };
 const each = (fn) => Object.entries(pages).forEach(([path, html]) => fn(html, path));
 const links = (html) => [...html.matchAll(/<a\b[^>]*>/g)].map(([tag]) => ({ tag, href: tag.match(/href="([^"]*)"/)[1] }));
 
@@ -45,7 +45,7 @@ test('internal links and anchors resolve', () => each((html, path) => {
 
 test('the sitemap lists the public pages, and the domain and assets ship', () => {
   const locs = [...read('sitemap-0.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1].replace(/\/$/, '')).sort();
-  assert.deepEqual(locs, [site, `${site}/about`, `${site}/work`]);
+  assert.deepEqual(locs, [site, `${site}/about`, `${site}/consulting`, `${site}/work`]);
   assert.equal(read('CNAME').trim(), 'www.dennisdt.com');
   for (const f of ['robots.txt', 'og.jpg', 'favicon.svg', 'apple-touch-icon.png', 'dennis-tran.jpg']) assert.ok(existsSync(new URL(`../dist/${f}`, import.meta.url)), f);
 });

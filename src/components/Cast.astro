@@ -1,0 +1,46 @@
+---
+// Everyone on the clock, busiest first. Reading or pointing at a name lights up its ring.
+import { rings } from '../data/agents';
+const list = rings.map((a, ring) => ({ ...a, ring })).reverse();
+---
+<ul id="cast">
+  {list.map((a) => (
+    <li data-ring={a.ring} data-name={a.name} data-when={a.when}>
+      <h3>{a.name}</h3>
+      <p>{a.does[0].toUpperCase() + a.does.slice(1)}. <span>{a.when}{a.when.endsWith('.') ? '' : '.'}</span></p>
+    </li>
+  ))}
+</ul>
+
+<script>
+  import { swarm } from '../scripts/state';
+  let read: HTMLElement | null = null, pointed: HTMLElement | null = null, lit: HTMLElement | null = null;
+  const light = () => {
+    const row = pointed ?? read;
+    lit?.removeAttribute('data-on');
+    row?.setAttribute('data-on', '');
+    lit = row;
+    swarm.pick = row && { ring: +row.dataset.ring!, name: row.dataset.name!, when: row.dataset.when! };
+  };
+  const middle = new IntersectionObserver((seen) => {
+    for (const { target, isIntersecting } of seen) if (isIntersecting) read = target as HTMLElement; else if (read === target) read = null;
+    light();
+  }, { rootMargin: '-50% 0px' });
+  document.querySelectorAll<HTMLElement>('#cast li').forEach((row) => {
+    middle.observe(row);
+    row.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { pointed = row; light(); } });
+    row.addEventListener('pointerleave', () => { pointed = null; light(); });
+  });
+</script>
+
+<style>
+  li { display: grid; grid-template-columns: 8.75rem 1fr; align-items: baseline; padding-block: .8rem; transition: color .25s; }
+  p { font-size: 1.0625rem; line-height: 1.4; }
+  @media (width < 900px) { li { grid-template-columns: 6.75rem 1fr; padding-block: .55rem; } h3 { font-size: 1.25rem; } p { font-size: 1rem; } }
+  span { color: var(--soft); }
+  @media (width >= 900px) {
+    li { color: var(--soft); }
+    li[data-on] { color: var(--ink); }
+    li[data-on] span { color: inherit; }
+  }
+</style>

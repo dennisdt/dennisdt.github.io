@@ -11,14 +11,13 @@ export const person = {
   url: `${url}/`,
   image: `${url}/dennis-tran.jpg`,
   jobTitle: 'Co-founder and CTO',
-  description: 'Dennis Tran builds AI agents. Co-founder and CTO of VantaSoft and founder of Telvana.',
+  description: 'Dennis Tran builds AI agents and advises companies on them. Co-founder and CTO of VantaSoft and founder of Telvana.',
   worksFor: [
     { '@type': 'Organization', name: 'VantaSoft', url: `${vantasoft}/` },
     { '@type': 'Organization', name: 'Telvana', url: `${telvana}/`, award: 'Twilio AI Startup Searchlight 2026' },
   ],
   workLocation: { '@type': 'Place', name: 'Irvine, California' },
-  alumniOf: { '@type': 'CollegeOrUniversity', name: 'University of Southern California', url: 'https://www.usc.edu/' },
   knowsLanguage: ['en', 'vi'],
-  knowsAbout: ['AI agents', 'Voice AI', 'Machine learning', 'Software architecture', 'Fractional CTO advisory', 'Fluid dynamics'],
+  knowsAbout: ['AI agents', 'Agentic engineering', 'Voice AI', 'Model Context Protocol', 'Fractional CTO advisory', 'Software architecture', 'Machine learning'],
   sameAs: [linkedin, github],
 };

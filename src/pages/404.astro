@@ -1,10 +1,19 @@
 ---
 import Base from '../layouts/Base.astro';
-import Tank from '../components/Tank.astro';
+import Day from '../components/Day.astro';
 ---
-<Base title="Page not found | Dennis Tran" description="This page doesn’t exist on dennisdt.com.">
-  <Tank title="404">
-    <p class="lead">There’s nothing at this address.</p>
-    <p>Try <a href="/">the home page</a>, <a href="/work">my work</a> or <a href="/about">about me</a>.</p>
-  </Tank>
+<Base plain tone="blue" title="Page not found | Dennis Tran" description="There’s no page at this address. Try the home page, the work or the consulting page instead.">
+  <section class="wrap lost" data-tone="blue">
+    <div class="stack">
+      <h1>There’s no page here.</h1>
+      <p class="lead">The clock stopped at 4:04. Try the <a href="/">home page</a>, <a href="/work">the work</a> or <a href="/consulting">consulting</a>.</p>
+    </div>
+    <Day stopped={4 + 4 / 60}>Everything else is still running.</Day>
+  </section>
 </Base>
+
+<style>
+  .lost { display: grid; gap: 3rem; align-items: center; padding-block: 4vh; }
+  .lead { margin-top: 2rem; }
+  @media (width >= 900px) { .lost :global(.disc) { width: calc(100% - 5rem); margin: 0 auto 7rem; } .lost { grid-template-columns: 1fr 1fr; min-height: calc(100svh - 5.5rem); } }
+</style>

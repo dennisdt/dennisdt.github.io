@@ -1,0 +1,39 @@
+---
+// Four client products sharing one stage: the dots rearrange themselves as each text comes up.
+import Stage from './Stage.astro';
+import { projects } from '../data/work';
+const picks = ['servicemob', 'hilina', 'amira', 'butterfli'].map((slug) => projects.find((p) => p.slug === slug)!);
+---
+<div class="cases wrap" id="cases">
+  {picks.map((p) => (
+    <article>
+      <div class="text stack" data-step>
+        <h3>{p.title}</h3>
+        <p>{p.short}</p>
+        <p class="soft">Each dot is {p.show!.dot}.</p>
+        <p><a href={`/work#${p.slug}`}>More about {p.name}</a></p>
+      </div>
+      <Stage show={p.show!} />
+    </article>
+  ))}
+</div>
+
+<script>
+  // labels change halfway through the dots' flight, which starts at 80% of the window and ends at 35%
+  const change = new IntersectionObserver((seen) => seen.forEach(({ target, isIntersecting }) => target.nextElementSibling!.toggleAttribute('data-on', isIntersecting)), { rootMargin: '-62% 0px -38%' });
+  document.querySelectorAll('#cases [data-step]').forEach((s) => change.observe(s));
+</script>
+
+<style>
+  article { display: grid; gap: 2rem; }
+  article + article { margin-top: 7rem; }
+  h3 { font-size: clamp(2rem, 3.3vw, 3.5rem); line-height: 1.02; letter-spacing: -.045em; }
+  @media (width >= 900px) and (scripting: enabled) {
+    .cases { display: grid; grid-template-columns: .58fr 1fr; grid-template-rows: repeat(4, auto); column-gap: 5vw; }
+    article { display: contents; }
+    .text { grid-column: 1; display: flex; flex-direction: column; justify-content: center; min-height: 100svh; }
+    article :global(figure) { grid-area: 1 / 2 / -1; position: sticky; top: 17svh; height: 63svh; align-self: start; }
+    article :global(:is(figcaption, .plot span)), article :global(.plot::before) { opacity: 0; transition: opacity .3s; }
+    article :global(figure[data-on] :is(figcaption, .plot span)), article :global(figure[data-on] .plot::before) { opacity: 1; transition: opacity .5s .15s; }
+  }
+</style>

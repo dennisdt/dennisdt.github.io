@@ -1,0 +1,35 @@
+---
+// Four ways to let an agent act. The third waits for you.
+import { modes } from '../data/consulting';
+---
+<div class="gates" id="gates">
+  <ol>{modes.map((m) => <li><h3>{m.name}</h3><p>{m.example}</p></li>)}</ol>
+  <div class="lanes" data-scene="gates" aria-hidden="true"></div>
+  <button type="button" class="btn">Approve</button>
+</div>
+
+<script>
+  import { swarm } from '../scripts/state';
+  const button = document.querySelector<HTMLButtonElement>('#gates button')!;
+  button.addEventListener('click', () => {
+    if (button.ariaDisabled) return;
+    swarm.opened = performance.now();
+    button.textContent = 'Approved';
+    button.setAttribute('aria-disabled', 'true');
+    setTimeout(() => { button.textContent = 'Approve'; button.removeAttribute('aria-disabled'); }, 2600);
+  });
+</script>
+
+<style>
+  .gates { --row: 8.5rem; --text: 0rem; position: relative; }
+  ol { display: grid; grid-auto-rows: var(--row); }
+  li p { margin-top: .25rem; }
+  .lanes { position: absolute; inset: 2.6rem 0 -2.6rem var(--text); }
+  button { position: absolute; top: calc(var(--row) * 2 + .1rem); right: 0; min-width: 7.5rem; min-height: 2.75rem; padding: .4rem 1.1rem; justify-content: center; }
+  @media (width >= 900px) {
+    .gates { --text: 21rem; --row: 9rem; }
+    li { align-content: center; }
+    .lanes { inset-block: 0; }
+    button { top: calc(var(--row) * 2.5 - 5rem); right: auto; left: calc(var(--text) + (100% - var(--text)) * .62); translate: -50%; }
+  }
+</style>

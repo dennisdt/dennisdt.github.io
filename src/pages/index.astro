@@ -1,81 +1,99 @@
 ---
 import Base from '../layouts/Base.astro';
-import Tank from '../components/Tank.astro';
-import Portrait from '../components/Portrait.astro';
 import Call from '../components/Call.astro';
-import Night from '../components/Night.astro';
-import Projects from '../components/Projects.astro';
-import Skills from '../components/Skills.astro';
-import { projects } from '../data/work';
+import Cases from '../components/Cases.astro';
+import Cast from '../components/Cast.astro';
+import Day from '../components/Day.astro';
+import Gates from '../components/Gates.astro';
+import Parts from '../components/Parts.astro';
+import { source } from '../data/agents';
+import { offers, oversight } from '../data/consulting';
 import { person, telvana, url, vantasoft } from '../data/site';
-
-const picks = ['amira', 'butterfli', 'hilina', 'cardsync'].map((slug) => projects.find((p) => p.slug === slug)!);
+import { projects } from '../data/work';
 ---
 <Base
   home
-  title="Dennis Tran | CTO of VantaSoft, founder of Telvana"
-  description="Dennis Tran builds AI agents. Co-founder and CTO of VantaSoft, founder of Telvana, and a mechanical engineer by training. See the work, the skills and the story."
+  title="Dennis Tran | AI agents, consulting and fractional CTO"
+  description="Dennis Tran builds AI agents and advises companies as a fractional CTO. Co-founder and CTO of VantaSoft, founder of Telvana."
   schema={[{ '@type': 'ProfilePage', '@id': `${url}/#page`, url: `${url}/`, name: 'Dennis Tran', mainEntity: { '@id': person['@id'] } }]}
 >
-  <Tank home title="Dennis Tran">
-    <p class="lead">I build AI agents that do the work you shouldn’t.</p>
-    <p>I’m co-founder and CTO of <a href={`${vantasoft}/`}>VantaSoft</a>, where we build AI agents and custom software, and founder of <a href={`${telvana}/`}>Telvana</a>, whose voice agents answer the phone for contact centers.</p>
-  </Tank>
-
-  <section class="wrap split">
-    <div class="stack">
-      <h2>From water channels to AI agents</h2>
-      <p class="lead">I trained as a mechanical engineer and spent a year in a research lab, measuring how water moves over porous surfaces.</p>
-      <p>Water is clear, so I built a rig that fed fluorescent dye into the channel and lit it with UV lamps. Then you could see what the flow was doing. The water at the top of this page works the same way.</p>
-      <p>I moved into data science in 2017 and taught it, along with software engineering, for the next five years. I co-founded VantaSoft in 2021 and founded Telvana in 2024.</p>
-      <p><a href="/about">Read the longer story</a></p>
+  <section class="hero wrap" data-tone="blue">
+    <div class="pitch">
+      <h1>Dennis Tran builds AI agents that do real work.</h1>
+      <div class="stack">
+        <p class="lead">I’m co-founder and CTO of <a href={`${vantasoft}/`}>VantaSoft</a>, where we build AI agents and advise leadership teams, and founder of <a href={`${telvana}/`}>Telvana</a>, whose agents answer the phone.</p>
+        <p class="row"><a class="btn" href={`${vantasoft}/book`}>Book 30 minutes</a> <a href="#work">See the work</a></p>
+      </div>
     </div>
-    <Portrait />
+    <Day>One day of the 21 agents that run VantaSoft. Each dot is a scheduled job. Drag the clock to move through it.</Day>
+    <div class="cast stack">
+      <h2>21 agents run VantaSoft.</h2>
+      <p class="lead">Each has one job, its own hours and only the access that job needs. The agents we build for clients start from these. <a href={source}>Read what each one does.</a></p>
+      <Cast />
+    </div>
   </section>
 
-  <section>
-    <div class="wrap split top">
-      <h2>Telvana picks up the phone</h2>
+  <section id="telvana" data-tone="navy">
+    <div class="wrap split">
+      <h2>226,481 calls, handled by agents.</h2>
       <div class="stack">
-        <p class="lead">Its AI agents handle calls, texts and website chats for contact centers, in English and Spanish, on the phone system they already use.</p>
-        <p>They’ve handled more than 226,000 calls so far. In 2026 Twilio picked 30 startups from a record 948 applicants for its <a href={`${telvana}/guides/twilio-ai-startup-searchlight-2026`}>AI Startup Searchlight</a>, and Telvana was one of them.</p>
-        <p><a href={`${telvana}/features`}>See what Telvana’s agents can do</a></p>
+        <p class="lead"><a href={`${telvana}/`}>Telvana</a> is our platform for contact centers. Its agents answer calls, texts and web chats in English and Spanish, and pass callers to a person when they need one.</p>
+        <p>This page is drawn with 226,481 dots, one for each of those calls.</p>
       </div>
     </div>
     <Call />
+    <p class="wrap row try"><a class="btn" href="tel:+16508358262">Call a live one: 1 (650) TELVANA</a> <a href={`${telvana}/features`}>See what they can do</a></p>
   </section>
 
-  <section>
-    <div class="wrap split top">
-      <h2>VantaSoft runs on its own agents</h2>
-      <div class="stack">
-        <p class="lead">About 20 AI agents help run our company. They do the work, and bring people the decisions.</p>
-        <p>Below is one night last October. We build the same kind of thing for other companies: <a href={`${vantasoft}/agents`}>AI agents</a>, <a href={`${vantasoft}/services/engineering`}>custom software</a> and <a href={`${vantasoft}/services/advisory`}>fractional CTO advisory</a>.</p>
-      </div>
+  <section id="consulting" class="wrap" data-tone="ice">
+    <div class="split">
+      <h2>What should an agent do without asking?</h2>
+      <p class="lead">We settle that with every client, one action at a time. It depends on whether the action can be undone and who it reaches. <a href={oversight}>Here’s how we decide.</a></p>
     </div>
-    <Night />
+    <Gates />
+    <h2 class="ways">Three ways to work with us</h2>
+    <ul class="offers">
+      {offers.map((o) => <li><h3><a href={`/consulting#${o.id}`}>{o.name}</a></h3><p class="lead">{o.short}</p></li>)}
+    </ul>
   </section>
 
-  <section>
-    <div class="wrap stack intro">
-      <h2>Some of what we’ve built</h2>
-      <p>Four of {projects.length} products from my team at VantaSoft. The drawings are illustrations, not client data.</p>
+  <section id="work" data-tone="navy">
+    <div class="wrap split">
+      <h2>Client products that put AI to work</h2>
+      <p class="lead">Four of the {projects.length} products my team at VantaSoft has built. The charts and messages are samples, not client data.</p>
     </div>
-    <Projects list={picks} />
-    <p class="wrap more"><a class="btn" href="/work">See all {projects.length} projects</a></p>
+    <Cases />
+    <p class="wrap all"><a class="btn" href="/work">See all {projects.length} products</a></p>
   </section>
 
-  <section class="wrap">
-    <div class="stack intro">
-      <h2>What I work with</h2>
-      <p>Each line is a product we’ve built. Each drop is something it needed.</p>
+  <section class="wrap" data-tone="ice">
+    <div class="split">
+      <h2>What goes into an agent</h2>
+      <p class="lead">The model is one part of seven. The rest is engineering, and we’ve built each part for products people use every day.</p>
     </div>
-    <Skills />
+    <Parts />
   </section>
 </Base>
 
 <style>
-  .top { align-items: start; margin-bottom: clamp(3rem, 6vw, 5rem); }
-  .intro { margin-bottom: clamp(2.5rem, 5vw, 4.5rem); }
-  .more { margin-top: clamp(3rem, 6vw, 5rem); max-width: 96rem; }
+  .hero { display: grid; gap: 3rem; padding-top: 0; }
+  .pitch { display: flex; flex-direction: column; justify-content: space-between; gap: 2.5rem; padding-top: 2.5vh; }
+  .cast > :global(ul) { margin-top: 2.5rem; }
+  @media (width >= 900px) {
+    .hero { grid-template-columns: .92fr 1fr; gap: 0 3vw; }
+    .pitch { min-height: calc(100svh - 5.5rem); padding-bottom: 3rem; }
+    .hero h1 { width: 6.6em; font-size: min(7.1vw, 13.4svh); }
+    .hero .lead { max-width: 31rem; }
+    .hero :global(.day) { grid-area: 1 / 2 / span 2; position: sticky; top: 2.75rem; align-self: start; display: flex; flex-direction: column; justify-content: space-between; height: calc(100svh - 5.5rem); padding-bottom: 3rem; }
+    .hero :global(.disc) { width: min(100% - 5rem, 100svh); margin: 5vh auto 0; }
+    .cast { padding-top: 12vh; }
+  }
+  .try, .all { margin-top: 3.5rem; }
+  #consulting :global(.gates), #work :global(.cases) { margin-top: 5rem; }
+  .ways { margin-block: var(--gap) 4rem; }
+  .offers { display: grid; gap: 3.5rem; }
+  .offers h3 { font-size: clamp(2rem, 3.7vw, 4rem); line-height: 1; letter-spacing: -.05em; }
+  .offers h3 + p { margin-top: .9rem; }
+  .offers a { text-decoration-thickness: 2px; text-underline-offset: .14em; }
+  @media (width >= 900px) { .offers li { display: grid; grid-template-columns: 1.25fr 1fr; gap: 4vw; align-items: baseline; } }
 </style>

@@ -1,0 +1,14 @@
+/* A picture of every scene, tinted like the grains, for browsers that can't run the swarm. */
+:where([data-scene]) { position: relative; }
+[data-scene]::before { content: ''; position: absolute; z-index: -1; inset: var(--bleed, 0); background: var(--grain); mask: var(--picture) center / var(--fit, 100% 100%) no-repeat; }
+[data-scene='day'] { --picture: url(../assets/still/day.avif); --bleed: -7% -7% -22%; }
+[data-scene='voice'] { --picture: url(../assets/still/voice.avif); }
+[data-scene='face'] { --picture: url(../assets/still/face.avif); }
+[data-scene='gates'] { --picture: url(../assets/still/gates.avif); }
+[data-scene='calls'] { --picture: url(../assets/still/calls.avif); }
+[data-scene='cash'] { --picture: url(../assets/still/cash.avif); }
+[data-scene='pupils'] { --picture: url(../assets/still/pupils.avif); }
+[data-scene='rides'] { --picture: url(../assets/still/rides.avif); --bleed: -10%; --fit: contain; }
+[data-scene='choices'] { --picture: url(../assets/still/choices.avif); }
+[data-scene='layers'] { --picture: url(../assets/still/layers.avif); --fit: contain; }
+[data-scene='tangle'] { --picture: url(../assets/still/tangle.avif); }

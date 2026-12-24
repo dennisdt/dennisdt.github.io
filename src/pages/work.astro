@@ -1,33 +1,86 @@
 ---
 import Base from '../layouts/Base.astro';
-import Tank from '../components/Tank.astro';
-import Projects from '../components/Projects.astro';
+import Call from '../components/Call.astro';
+import Stage from '../components/Stage.astro';
 import { projects, tools } from '../data/work';
 import { person, url, vantasoft } from '../data/site';
 
-const list = projects.toSorted((a, b) => +!a.drawing - +!b.drawing);
-const items = list.map((p, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'CreativeWork', name: p.name, description: p.title, url: `${vantasoft}/work/${p.slug}` } }));
+const pick = (slug: string) => projects.find((p) => p.slug === slug)!;
+const telvana = pick('telvana'), big = ['servicemob', 'hilina', 'amira', 'butterfli'].map(pick), rest = projects.filter((p) => p !== telvana && !big.includes(p));
+const items = [telvana, ...big, ...rest].map((p, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'CreativeWork', name: p.name, description: p.title, url: `${vantasoft}/work/${p.slug}` } }));
 ---
 <Base
-  title="AI agents and software I’ve built | Dennis Tran"
+  tone="navy"
+  title="AI agents and software we’ve built | Dennis Tran"
   description="Thirteen products Dennis Tran has built with the team at VantaSoft, from voice agents and an AI CFO to reports for a reading tutor used by a million students."
   schema={[{ '@type': 'CollectionPage', url: `${url}/work`, name: 'Work', about: { '@id': person['@id'] }, mainEntity: { '@type': 'ItemList', itemListElement: items } }]}
 >
-  <Tank title="Work">
-    <p class="lead">{projects.length} products, from voice agents to an AI CFO for small businesses.</p>
-    <p>Built with my team at <a href={`${vantasoft}/`}>VantaSoft</a>. The drawings are illustrations, not client data.</p>
-  </Tank>
-  <section><h2 class="sr">Products</h2><Projects list={list} /></section>
-  <section class="wrap split top">
+  <section class="wrap top" data-tone="navy">
+    <h1>{projects.length} products, from voice agents to an AI CFO.</h1>
+    <p class="lead">Built with my team at <a href={`${vantasoft}/`}>VantaSoft</a>. The charts, calls and messages here are samples, not client data.</p>
+  </section>
+
+  <section id="telvana" data-tone="navy">
+    <div class="wrap facts">
+      <div class="stack"><h2>{telvana.name}</h2><p class="lead">{telvana.title}</p></div>
+      <div class="stack"><p>{telvana.text}</p><p class="soft">{telvana.stack}. {telvana.years}.</p><p><a href="https://telvana.com/">Visit Telvana</a></p></div>
+    </div>
+    <Call />
+  </section>
+
+  {big.map((p, i) => (
+    <section id={p.slug} class:list={['wrap', 'case', { flip: i % 2 }]} data-tone={i % 2 ? 'navy' : 'ice'}>
+      <div class="stack">
+        <h2>{p.name}</h2>
+        <p class="lead">{p.title}</p>
+        <p>{p.text}</p>
+        <p class="soft">{p.stack}. {p.years}.</p>
+        <p><a href={`${vantasoft}/work/${p.slug}`}>Read the {p.name} case study</a></p>
+      </div>
+      <div><Stage show={p.show!} /></div>
+    </section>
+  ))}
+
+  <section class="wrap" data-tone="ice">
+    <h2>And {rest.length} more</h2>
+    <ul class="rest">
+      {rest.map((p) => (
+        <li id={p.slug}>
+          <h3>{p.name}</h3>
+          <div class="stack">
+            <p class="lead">{p.title}</p>
+            <p>{p.text}</p>
+            <p class="soft">{p.stack}.{p.years && ` ${p.years}.`}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="wrap facts" data-tone="ice">
     <h2>Tools I’ve open-sourced</h2>
-    <ul>
-      {tools.map((t) => <li><h3><a href={t.href}>{t.name}</a></h3><p>{t.text}</p></li>)}
+    <ul class="tools">
+      {tools.map((t) => <li class="stack"><h3><a href={t.href}>{t.name}</a></h3><p>{t.text}</p></li>)}
     </ul>
   </section>
 </Base>
 
 <style>
-  .top { align-items: start; }
-  ul { display: grid; gap: 2.25rem; }
-  h3 + p { margin-top: .6rem; }
+  .top { display: grid; gap: 2rem; padding-block: 6vh 0; }
+  h1 { max-width: 9.5em; }
+  .facts { display: grid; gap: 2rem 4vw; }
+  .stack > h2 + .lead { margin-top: .75rem; }
+  .case { display: grid; gap: 3rem 5vw; align-items: center; }
+  .rest { display: grid; gap: 3.5rem; margin-top: 3.5rem; }
+  .rest li { display: grid; gap: .75rem 4vw; scroll-margin-top: 2rem; }
+  .rest h3 { font-size: clamp(1.7rem, 2.7vw, 2.9rem); line-height: 1.02; letter-spacing: -.045em; }
+  .rest .lead + p { margin-top: .6rem; }
+  .tools { display: grid; gap: 2.25rem; align-content: start; }
+  @media (width >= 900px) {
+    .facts, .rest li { grid-template-columns: 1fr 1fr; }
+    .case { grid-template-columns: .58fr 1fr; min-height: 100svh; }
+    .case :global(figure) { height: 63svh; }
+    .flip { grid-template-columns: 1fr .58fr; }
+    .flip > :first-child { order: 2; }
+  }
 </style>

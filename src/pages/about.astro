@@ -1,48 +1,65 @@
 ---
 import Base from '../layouts/Base.astro';
-import Tank from '../components/Tank.astro';
-import Career from '../components/Career.astro';
-import { telvana, vantasoft } from '../data/site';
+import { source } from '../data/agents';
+import { person, telvana, url, vantasoft } from '../data/site';
+import { tools } from '../data/work';
 ---
 <Base
-  title="About Dennis Tran | CTO, founder, engineer"
-  description="Dennis Tran trained as a mechanical engineer, taught data science and software engineering for five years, co-founded VantaSoft and founded Telvana."
+  plain
+  title="About Dennis Tran | AI agent builder, CTO, founder"
+  description="Dennis Tran is co-founder and CTO of VantaSoft and founder of Telvana: building AI agents, running a company with them, and advising others on doing the same."
+  schema={[{ '@type': 'AboutPage', url: `${url}/about`, name: 'About Dennis Tran', mainEntity: { '@id': person['@id'] } }]}
 >
-  <Tank title="About">
-    <p class="lead">I trained as a mechanical engineer, taught for five years, and now build AI agents.</p>
-    <p>I’m co-founder and CTO of <a href={`${vantasoft}/`}>VantaSoft</a> and founder of <a href={`${telvana}/`}>Telvana</a>.</p>
-  </Tank>
-
-  <section class="wrap split top">
-    <h2>How I got here</h2>
+  <section class="wrap top" data-tone="blue">
     <div class="stack">
-      <p>I studied mechanical engineering at the University of Southern California. As an intern at Calnetix I remodeled stator tooling and designed a table for winding copper coils. Then I spent a year in a university lab, measuring flow over porous surfaces to find ways of reducing drag.</p>
-      <p>You can’t see clear water move, so I built the system that made it visible: fluorescent dye, fed into the channel and lit with ultraviolet light. The moving water on this site comes from there.</p>
-      <p>In 2017 I moved into data. I forecast sales, built a prototype that flagged account fraud, and went on to manage data science projects for clients in banking, healthcare, insurance and IoT.</p>
-      <p>I was teaching for most of that time. From 2017 to 2022 I taught data science and software engineering at UC Irvine, Trilogy Education and Thinkful, for a while at all three at once.</p>
-      <p>I co-founded VantaSoft in November 2021 and founded Telvana in July 2024.</p>
+      <h1>I build AI agents, and work beside them.</h1>
+      <p class="lead">I’m Dennis Tran, co-founder and CTO of <a href={`${vantasoft}/`}>VantaSoft</a> and founder of <a href={`${telvana}/`}>Telvana</a>. I’m based in Irvine, California.</p>
+    </div>
+    <div class="face" data-scene="face" data-photo="/dennis-tran.jpg" role="img" aria-label="Dennis Tran, smiling, in round glasses, drawn in points of light"></div>
+  </section>
+
+  <section class="wrap split" data-tone="ice">
+    <h2>What I do now</h2>
+    <div class="jobs">
+      <div class="stack">
+        <h3>Co-founder and CTO, VantaSoft</h3>
+        <p>We design, build and run AI agents and custom software, and lead technology for companies that don’t have a CTO of their own. I co-founded the company in November 2021. Today <a href={source}>21 agents</a> help run it.</p>
+      </div>
+      <div class="stack">
+        <h3>Founder, Telvana</h3>
+        <p>Our agents answer calls, texts and web chats for contact centers. I founded it in July 2024. In 2026 Twilio picked 30 startups from a record 948 applicants for its <a href={`${telvana}/guides/twilio-ai-startup-searchlight-2026`}>AI Startup Searchlight</a>, and Telvana was one of them.</p>
+      </div>
+      <div class="stack">
+        <h3>Open-source tools</h3>
+        <p>I also write tools for people who work with coding agents all day. <a href={tools[0].href}>{tools[0].name}</a> shows Claude Code and Codex usage limits as mana bars in the macOS menu bar. <a href={tools[1].href}>{tools[1].name}</a> keeps a fleet of Claude Code sessions running and brings them back when they drop.</p>
+      </div>
     </div>
   </section>
 
-  <section class="wrap">
-    <h2 class="gap">Where the time went</h2>
-    <Career />
+  <section class="wrap split" data-tone="ice">
+    <h2>My own agent is called Kylian</h2>
+    <div class="stack">
+      <p class="lead">Every quarter Kylian drafts a report for one of our clients. I check it, then I send it.</p>
+      <p>We set up every agent that way. It gathers, sorts and writes the first draft. Anything that touches people, money, legal rights or access comes to a person first.</p>
+      <p><a href="/consulting">See how we set that up for clients</a></p>
+    </div>
   </section>
 
-  <section class="wrap split top">
-    <h2>Education</h2>
-    <ul>
-      <li><b>B.S. in mechanical engineering</b>, University of Southern California, 2012 to 2016</li>
-      <li><b>Machine Learning Engineer Nanodegree</b>, Udacity, 2016 to 2017</li>
-      <li><b>AI for Trading</b>, Udacity, 2019</li>
-      <li><b>SolidWorks Associate</b> certification</li>
-      <li>I speak English and Vietnamese.</li>
-    </ul>
+  <section class="wrap split" data-tone="ice">
+    <h2>Before this</h2>
+    <div class="stack">
+      <p>I managed data science projects for clients in banking, healthcare, insurance and IoT, and taught data science and software engineering for five years.</p>
+      <p>I speak English and Vietnamese.</p>
+    </div>
   </section>
 </Base>
 
 <style>
-  .top { align-items: start; }
-  .gap { margin-bottom: 2.5rem; }
-  ul { display: grid; gap: .9rem; }
+  .top { display: grid; gap: 3rem; align-items: center; padding-block: 2vh 4vh; }
+  h1 { font-size: clamp(3rem, 6.8vw, 7.8rem); }
+  h1 + .lead { margin-top: 2.5rem; }
+  .face { width: min(100%, 44rem); aspect-ratio: 1; justify-self: center; }
+  .jobs { display: grid; gap: 3rem; }
+  .jobs h3 + p { margin-top: .6rem; }
+  @media (width >= 900px) { .top { grid-template-columns: 1.05fr 1fr; min-height: calc(100svh - 5.5rem); } }
 </style>
