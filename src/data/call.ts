@@ -1,14 +1,14 @@
-// A sample call. The voices are synthetic; the timings and the waveform were measured from src/assets/call.m4a.
-export const length = 21.21;
+// A sample call. The voices are synthetic (Inworld TTS-2); the timings and the waveform were measured from src/assets/call.m4a.
+export const length = 22.45;
 
 export const lines: { who: 'Caller' | 'Agent'; text: string; start: number; end: number; did?: string }[] = [
-  { who: 'Caller', start: 0.35, end: 4.06, text: 'Hi, I have a ride tomorrow at one. Can I move it to three?' },
-  { who: 'Agent', start: 4.81, end: 7.85, text: 'Let me check. I see your 1:00 PM pickup for tomorrow.' },
-  { who: 'Agent', start: 9, end: 12.59, text: 'Three o’clock is open. Should I move your pickup to 3:00 PM?', did: 'Checked the schedule' },
-  { who: 'Caller', start: 13.24, end: 14.21, text: 'Yes, please.' },
-  { who: 'Agent', start: 15.46, end: 18.8, text: 'Done. Your pickup is tomorrow at 3:00 PM. Anything else?', did: 'Moved the pickup' },
-  { who: 'Caller', start: 19.4, end: 20.71, text: 'No, that’s it. Thanks!', did: 'Tagged the call as resolved' },
+  { who: 'Caller', start: 0.38, end: 5.68, text: 'Hi, um, I’ve got a ride tomorrow at one. Is there any way I could push that to three?' },
+  { who: 'Agent', start: 6.08, end: 7.02, text: 'Sure, let me check.' },
+  { who: 'Agent', start: 8.22, end: 11.3, text: 'Okay, so I’ve got you down for one, and three is open. Want me to move you?', did: 'Checked the schedule' },
+  { who: 'Caller', start: 11.76, end: 15.07, text: 'Oh, great. Yes, please.' },
+  { who: 'Agent', start: 16.07, end: 18.69, text: 'Done! Your driver will be there at three tomorrow. Anything else?', did: 'Moved the pickup' },
+  { who: 'Caller', start: 19.11, end: 21.83, text: 'Nope, that’s it. Thanks so much!', did: 'Tagged the call as resolved' },
 ];
 
 /** Loudness from 0 to 99 along the call, negative while the caller speaks. */
-export const wave = [0,0,0,0,-30,-99,-83,-53,-49,-44,-63,-53,-34,-64,-53,-50,-21,-38,-31,-56,-70,-54,-47,-30,-31,-46,-12,-3,-1,-2,-2,-1,-75,-59,-62,-37,-54,-44,-47,-24,-24,-9,-21,-59,-32,-5,0,0,0,0,0,0,0,0,39,78,88,55,65,81,24,12,2,2,1,89,78,77,90,70,81,94,68,33,81,75,50,35,43,67,12,42,49,67,68,47,34,26,11,0,0,0,0,0,0,0,0,0,0,0,0,3,39,80,86,82,23,84,94,31,51,71,64,52,33,26,26,1,1,1,23,75,98,99,99,77,77,21,54,37,66,15,54,16,55,62,19,60,69,44,29,21,2,0,0,0,0,0,0,-1,-47,-99,-29,-17,-48,-77,-33,-13,-11,-17,-4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,98,99,81,46,68,21,62,64,55,55,52,67,85,72,74,69,43,15,49,71,22,52,56,40,32,27,2,1,1,80,99,61,81,58,35,40,55,6,0,0,0,0,0,0,-6,-36,-89,-69,-82,-40,-29,-67,-6,-5,-83,-39,-12,-24,-17,-1,0,0,0,0,0];
+export const wave = [0,0,0,-1,-43,-79,-76,-40,-20,-17,-57,-96,-66,-39,-7,-2,-1,-5,-6,-4,-1,-1,-29,-46,-43,-61,-84,-89,-93,-83,-36,-67,-99,-99,-84,-53,-58,-48,-27,-17,-11,-6,-2,-1,-1,-25,-62,-61,-61,-64,-78,-38,-50,-49,-39,-65,-30,-41,-54,-64,-25,-1,0,0,2,26,60,70,26,63,88,41,74,46,12,4,0,0,0,0,0,0,0,0,0,0,0,25,67,91,48,79,72,71,63,78,86,70,61,65,68,38,13,37,80,54,74,62,79,70,62,48,39,11,69,72,99,99,87,75,53,1,0,0,0,-14,-40,-36,-27,-17,-10,-6,-2,-20,-54,-62,-43,-14,-25,-41,-68,-85,-79,-43,-20,-25,-14,-5,-14,-37,-96,-98,-47,-26,-9,-84,-87,-72,-47,-23,-23,-6,0,0,0,0,0,0,0,0,0,16,95,60,73,8,2,87,79,94,59,87,57,75,99,53,36,82,89,63,47,34,2,85,99,77,76,64,30,25,2,0,0,-1,-70,-99,-35,-99,-27,-99,-91,-33,-11,-12,-8,-1,-1,-1,-20,-25,-94,-31,-87,-3,-19,-17,-90,-92,-87,-88,-91,-80,-35,-16,0,0,0,0,0,0];
