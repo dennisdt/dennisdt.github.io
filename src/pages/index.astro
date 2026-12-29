@@ -85,7 +85,8 @@ import { projects } from '../data/work';
     .hero h1 { width: 6.6em; font-size: min(7.1vw, 13.4svh); }
     .hero .lead { max-width: 31rem; }
     .hero :global(.day) { grid-area: 1 / 2 / span 2; position: sticky; top: 2.75rem; align-self: start; display: flex; flex-direction: column; justify-content: space-between; height: calc(100svh - 5.5rem); padding-bottom: 3rem; }
-    .hero :global(.disc) { width: min(100% - 5rem, 100svh); margin: 5vh auto 0; }
+    /* the height left for the clock once "midnight" and the caption below it have their room */
+    .hero :global(.disc) { width: min(100% - 5rem, (95svh - 13.5rem) / .97); margin: 5vh auto 0; }
     .cast { padding-top: 12vh; }
   }
   .try, .all { margin-top: 3.5rem; }
